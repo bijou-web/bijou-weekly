@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow"/>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bijou Getaways — Weekly Team Progress</title>
+<style>
+  :root {
+    --ink: #1a2332;
+    --muted: #5b6b7c;
+    --line: #d8e0ea;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --accent: #1e4d6b;
+    --accent-soft: #e8f1f6;
+    --good: #1f7a4d;
+    --good-bg: #e6f5ed;
+    --bad: #b42318;
+    --bad-bg: #fdecea;
+    --flat: #5b6b7c;
+    --flat-bg: #eef2f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.45;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 48px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 16px; margin-bottom: 22px; flex-wrap: wrap;
+  }
+  header.top h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; color: var(--accent); }
+  header.top .sub { color: var(--muted); font-size: 0.95rem; }
+  .badge {
+    background: var(--accent); color: #fff; font-size: 0.78rem; font-weight: 600;
+    padding: 6px 10px; border-radius: 999px; letter-spacing: 0.02em;
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px;
+  }
+  @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+  .kpi {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; min-height: 108px;
+    border-left: 4px solid var(--line);
+  }
+  .kpi.dir-good { border-left-color: var(--good); background: linear-gradient(90deg, var(--good-bg) 0%, var(--card) 28%); }
+  .kpi.dir-bad { border-left-color: var(--bad); background: linear-gradient(90deg, var(--bad-bg) 0%, var(--card) 28%); }
+  .kpi.dir-flat { border-left-color: #9aa8b8; }
+  .kpi-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+  .kpi-value { font-size: 1.9rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+  .kpi.dir-good .kpi-value { color: var(--good); }
+  .kpi.dir-bad .kpi-value { color: var(--bad); }
+  .kpi-note { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .dir-pill {
+    flex-shrink: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
+    text-transform: uppercase; padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .dir-pill.good { color: var(--good); background: var(--good-bg); }
+  .dir-pill.bad { color: var(--bad); background: var(--bad-bg); }
+  .dir-pill.flat { color: var(--flat); background: var(--flat-bg); }
+  h2.section {
+    margin: 8px 0 14px; font-size: 1.15rem; color: var(--ink);
+    border-bottom: 2px solid var(--accent-soft); padding-bottom: 8px;
+  }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 14px; margin: -6px 0 16px;
+    font-size: 0.82rem; color: var(--muted);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch {
+    width: 10px; height: 10px; border-radius: 2px; display: inline-block;
+  }
+  .swatch.good { background: var(--good); }
+  .swatch.bad { background: var(--bad); }
+  .swatch.flat { background: #9aa8b8; }
+  .regions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 800px) { .regions { grid-template-columns: 1fr; } }
+  .region-card {
+    background: var(--card); border: 2px solid var(--line); border-radius: 14px;
+    padding: 16px 18px; box-shadow: 0 1px 0 rgba(26,35,50,0.03);
+  }
+  .region-card header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .region-card h2 { margin: 0; font-size: 1.2rem; }
+  .owner { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
+  .region-stats { display: flex; gap: 14px; text-align: right; }
+  .region-stats .label { display: block; font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+  .region-stats .num { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+
+  .region-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .region-stats .num.good { color: var(--good); }
+  .region-stats .num.bad { color: var(--bad); }
+  .region-stats .num.flat { color: var(--flat); }
+  .region-stats .stat-dir { display: block; font-size: 0.65rem; font-weight: 700; margin-top: 2px; }
+  .region-stats .stat-dir.good { color: var(--good); }
+  .region-stats .stat-dir.bad { color: var(--bad); }
+  .region-stats .stat-dir.flat { color: var(--flat); }
+  .breakdown { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+  .breakdown li { display: flex; justify-content: space-between; gap: 8px; font-size: 0.9rem; border-bottom: 1px dashed var(--line); padding-bottom: 4px; }
+  .breakdown li.muted { color: var(--muted); grid-column: 1 / -1; border: none; }
+  .note-box {
+    margin-top: 18px; background: var(--accent-soft); border-left: 4px solid var(--accent);
+    padding: 12px 14px; border-radius: 0 10px 10px 0; color: #243447; font-size: 0.92rem;
+  }
+  footer {
+    margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 0.88rem; display: grid; gap: 6px;
+  }
+  footer a { color: var(--accent); }
+
+  .tabs {
+    display: flex; gap: 6px; margin: 0 0 22px; border-bottom: 2px solid var(--line);
+    padding-bottom: 0;
+  }
+  .tab-btn {
+    appearance: none; border: 1px solid transparent; background: transparent;
+    color: var(--muted); font: inherit; font-weight: 600; font-size: 0.95rem;
+    padding: 10px 16px; border-radius: 10px 10px 0 0; cursor: pointer;
+    margin-bottom: -2px; border-bottom: 2px solid transparent;
+  }
+  .tab-btn:hover { color: var(--accent); background: var(--accent-soft); }
+  .tab-btn.active {
+    color: var(--accent); background: var(--card);
+    border-color: var(--line) var(--line) var(--card);
+    border-bottom-color: var(--card);
+  }
+  .tab-panel[hidden] { display: none; }
+  .issue-summary {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px;
+  }
+  .pill {
+    font-size: 0.85rem; padding: 8px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card);
+  }
+  .pill strong { font-size: 1.05rem; margin: 0 4px; }
+  .pill span { color: var(--muted); }
+  .stuck-pill { border-left: 4px solid #c47d0e; background: #fff8e8; }
+  .up-pill { border-left: 4px solid var(--bad); background: var(--bad-bg); }
+  .down-pill { border-left: 4px solid var(--good); background: var(--good-bg); }
+  .issue-intro { color: var(--muted); font-size: 0.9rem; margin: 0 0 16px; }
+  .issue-block { margin-top: 14px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); }
+  .issue-block h3 { margin: 0 0 8px; font-size: 0.95rem; }
+  .issue-block h4 { margin: 10px 0 6px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .issue-block .count { font-weight: 600; color: var(--muted); font-size: 0.85rem; }
+  .issue-block.stuck { border-left: 4px solid #c47d0e; background: #fffdf6; }
+  .issue-block.stuck h3 { color: #8a5a00; }
+  .issue-block.up { border-left: 4px solid var(--bad); background: #fff8f7; }
+  .issue-block.up h3 { color: var(--bad); }
+  .issue-block.down { border-left: 4px solid var(--good); background: #f3faf6; }
+  .issue-block.down h3 { color: var(--good); }
+  .issue-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .issue-links li {
+    font-size: 0.88rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px;
+    padding: 6px 0; border-bottom: 1px dashed var(--line);
+  }
+  .issue-links li:last-child { border-bottom: none; }
+  .issue-links li.empty { color: var(--muted); font-style: italic; border: none; }
+  .issue-links a {
+    color: var(--accent); text-decoration: underline; text-underline-offset: 2px;
+    font-weight: 600; cursor: pointer;
+  }
+  .issue-links a:hover { color: #0b3d66; text-decoration-thickness: 2px; }
+  .issue-links a .open-hint {
+    font-size: 0.75rem; font-weight: 700; margin-left: 4px; white-space: nowrap;
+    text-decoration: none; opacity: 0.75;
+  }
+  .issue-links li.linked-row { cursor: pointer; }
+  .issue-links li.linked-row:hover { background: var(--accent-soft); border-radius: 6px; }
+  .board-tag {
+    flex-shrink: 0; font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.03em; color: var(--muted); background: var(--flat-bg);
+    padding: 2px 6px; border-radius: 4px;
+  }
+  .prop { color: var(--muted); font-size: 0.8rem; }
+  .cap-note { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; }
+  .account-block { border-color: #e0c080; }
+  .issue-footer {
+    margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 0.86rem; display: grid; gap: 4px;
+  }
+  .issue-footer code { font-size: 0.8rem; background: var(--flat-bg); padding: 1px 5px; border-radius: 4px; }
+
+  .breakdown li .bd-right { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+  .breakdown li .bd-count { font-weight: 700; min-width: 1.5ch; text-align: right; }
+  .breakdown li .bd-arrow {
+    font-size: 0.78rem; font-weight: 800; min-width: 1.1rem; text-align: center;
+    line-height: 1;
+  }
+  .breakdown li .bd-arrow.good { color: var(--good); }
+  .breakdown li .bd-arrow.bad { color: var(--bad); }
+  .breakdown li .bd-arrow.flat { color: var(--flat); }
+  .completions-section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 18px; margin: 0 0 18px;
+  }
+  .completions-section h2.section { margin-top: 0; border-bottom: none; padding-bottom: 0; }
+  .completions-lead { color: var(--muted); font-size: 0.88rem; margin: 4px 0 14px; }
+  .completions-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  @media (max-width: 900px) { .completions-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .completions-grid { grid-template-columns: 1fr; } }
+  .comp-card {
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    border-left: 4px solid #9aa8b8; background: var(--card);
+  }
+  .comp-card.good { border-left-color: var(--good); background: linear-gradient(90deg, var(--good-bg) 0%, var(--card) 40%); }
+  .comp-card.bad { border-left-color: var(--bad); background: linear-gradient(90deg, var(--bad-bg) 0%, var(--card) 40%); }
+  .comp-card.flat { border-left-color: #9aa8b8; }
+  .comp-card.total { grid-column: 1 / -1; }
+  .comp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .comp-name { font-weight: 700; font-size: 0.95rem; }
+  .comp-value { font-size: 1.55rem; font-weight: 800; color: var(--accent); margin-top: 4px; }
+  .comp-card.good .comp-value { color: var(--good); }
+  .comp-card.bad .comp-value { color: var(--bad); }
+  .comp-label {
+    font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+    margin-top: 2px;
+  }
+  .comp-label.good { color: var(--good); }
+  .comp-label.bad { color: var(--bad); }
+  .comp-label.flat { color: var(--flat); }
+  .comp-note { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+
+  .va7 { margin: 22px 0 8px; }
+  .va7-lead { color: var(--muted); font-size: 0.9rem; margin: 0 0 10px; }
+  .va7-table { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 0.88rem; }
+  .va7-table th { text-align: center; color: var(--muted); font-weight: 600; padding: 6px 4px; }
+  .va7-table th.va { text-align: left; }
+  .va7-table td { text-align: center; border-radius: 8px; padding: 8px 4px; vertical-align: middle; }
+  .va7-table td.va { text-align: left; background: var(--card); border: 1px solid var(--line); }
+  .va7-table td.va small, .va7-table td small { display: block; color: var(--muted); font-size: 0.74rem; font-weight: 400; }
+  .va7-cell.updated { background: var(--good-bg); color: var(--good); font-weight: 700; border: 1px solid #b7e1c8; }
+  .va7-cell.missed { background: #d92d20; color: #fff; font-weight: 700; border: 1px solid #b42318; }
+  .va7-cell.missed small { color: #ffe4e1 !important; }
+  .va7-cell.off { background: var(--flat-bg); color: var(--flat); border: 1px dashed #c3ccd6; }
+  .va7-sum { font-weight: 700; }
+  .va7-sum.good { color: var(--good); } .va7-sum.bad { color: var(--bad); }
+  .va7-foot { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+  .va7-foot ul { margin: 4px 0 0 18px; padding: 0; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* link-fix-2026-10-10 */
+  .issue-links li.linked-row { position: relative; }
+  .issue-links li.linked-row a.item-link { position: static; }
+  .issue-links li.linked-row a.item-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .issue-links li.linked-row .prop, .issue-links li.linked-row .board-tag { position: relative; z-index: 0; pointer-events: none; }
+  /* /link-fix-2026-10-10 */
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <div class="badge">Bijou Getaways · Ops</div>
+        <h1>Weekly Team Progress</h1>
+        <p class="sub">Health snapshot for screen-share · Week of Jan 2, 2027 · Saturday weekly run</p>
+      </div>
+      <div class="sub">As of <strong>Fri Jan 01, 2027 08:54 PM PT</strong></div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Weekly Team Progress sections">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview" id="tab-overview">Overview</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="issues" id="tab-issues">Issue links</button>
+    </nav>
+
+    <div id="panel-overview" class="tab-panel">
+    <h2 class="section">Account health (9 metrics)</h2>
+    <div class="legend">
+      <span><i class="swatch good"></i> Green = improving</span>
+      <span><i class="swatch bad"></i> Red = worsening</span>
+      <span><i class="swatch flat"></i> Gray = flat / baseline</span>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi dir-bad">
+        <div class="kpi-top">
+          <div class="kpi-label">Total Active Issues</div>
+          <span class="dir-pill bad">▲ Up</span>
+        </div>
+        <div class="kpi-value">321</div>
+        <div class="kpi-note">Across mapped + unmapped · vs Dec 26 (313)</div>
+      </div>
+      <div class="kpi dir-good">
+        <div class="kpi-top">
+          <div class="kpi-label">Completed Last 7 Days</div>
+          <span class="dir-pill good">▲ Up</span>
+        </div>
+        <div class="kpi-value">199</div>
+        <div class="kpi-note">Maint / Res / Clean / Bad Reviews · vs Dec 26 (196)</div>
+      </div>
+      <div class="kpi dir-good">
+        <div class="kpi-top">
+          <div class="kpi-label">Hottest Region Active</div>
+          <span class="dir-pill good">▼ Down</span>
+        </div>
+        <div class="kpi-value">148</div>
+        <div class="kpi-note">Hawaii · vs Dec 26 hottest 153 (Hawaii)</div>
+      </div>
+      <div class="kpi dir-bad">
+        <div class="kpi-top">
+          <div class="kpi-label">Bad Reviews Active</div>
+          <span class="dir-pill bad">▲ Up</span>
+        </div>
+        <div class="kpi-value">24</div>
+        <div class="kpi-note">vs Dec 26 (13) · board flow +11</div>
+      </div>
+      <div class="kpi dir-bad">
+        <div class="kpi-top">
+          <div class="kpi-label">Maintenance Active</div>
+          <span class="dir-pill bad">▲ Up</span>
+        </div>
+        <div class="kpi-value">159</div>
+        <div class="kpi-note">vs Dec 26 (144) · board flow +7</div>
+      </div>
+      <div class="kpi dir-flat">
+        <div class="kpi-top">
+          <div class="kpi-label">Unmapped Actives (DQ)</div>
+          <span class="dir-pill flat">● Flat</span>
+        </div>
+        <div class="kpi-value">11</div>
+        <div class="kpi-note">Property text could not map · vs Dec 26 (11)</div>
+      </div>
+      <div class="kpi dir-bad">
+        <div class="kpi-top">
+          <div class="kpi-label">Net Backlog 7d</div>
+          <span class="dir-pill bad">▲ Up</span>
+        </div>
+        <div class="kpi-value">+24</div>
+        <div class="kpi-note">Growing · vs Dec 26 (+7)</div>
+      </div>
+      <div class="kpi dir-good">
+        <div class="kpi-top">
+          <div class="kpi-label">Stuck / Escalated</div>
+          <span class="dir-pill good">▼ Down</span>
+        </div>
+        <div class="kpi-value">7</div>
+        <div class="kpi-note">Listings 7 + Cristina 0 · vs Dec 26 (9)</div>
+      </div>
+      <div class="kpi dir-bad">
+        <div class="kpi-top">
+          <div class="kpi-label">Cleaning Active</div>
+          <span class="dir-pill bad">▲ Up</span>
+        </div>
+        <div class="kpi-value">43</div>
+        <div class="kpi-note">vs Dec 26 (32) · board flow +11</div>
+      </div>
+    </div>
+
+    <div class="completions-section" id="completions-7d">
+      <h2 class="section" style="margin-bottom:0;">Completions (last 7 days)</h2>
+      <p class="completions-lead">Higher completions = better. Direction vs the 2026-12-26 CSV row (the prior recorded run, Saturday catch-up). Unmapped has no prior column, so it uses completed vs created. Each card matches its region’s Completed 7d arrow.</p>
+      <div class="completions-grid">
+        <div class="comp-card good total"><div class="comp-top"><span class="comp-name">Total (all regions + Unmapped)</span><span class="dir-pill good">▲ Increasing</span></div><div class="comp-value">199</div><div class="comp-label good">▲ Increasing</div><div class="comp-note">vs Dec 26 (196) · Maint/Res/Clean/Bad Reviews</div></div><div class="comp-card bad"><div class="comp-top"><span class="comp-name">Hawaii</span><span class="dir-pill bad">▼ Decreasing</span></div><div class="comp-value">77</div><div class="comp-label bad">▼ Decreasing</div><div class="comp-note">vs Dec 26 (78) · created 80</div></div><div class="comp-card good"><div class="comp-top"><span class="comp-name">Napa</span><span class="dir-pill good">▲ Increasing</span></div><div class="comp-value">27</div><div class="comp-label good">▲ Increasing</div><div class="comp-note">vs Dec 26 (11) · created 45</div></div><div class="comp-card flat"><div class="comp-top"><span class="comp-name">USVI</span><span class="dir-pill flat">● Flat</span></div><div class="comp-value">77</div><div class="comp-label flat">● Flat</div><div class="comp-note">vs Dec 26 (77) · created 79</div></div><div class="comp-card bad"><div class="comp-top"><span class="comp-name">France</span><span class="dir-pill bad">▼ Decreasing</span></div><div class="comp-value">9</div><div class="comp-label bad">▼ Decreasing</div><div class="comp-note">vs Dec 26 (19) · created 9</div></div><div class="comp-card good"><div class="comp-top"><span class="comp-name">Miami</span><span class="dir-pill good">▲ Increasing</span></div><div class="comp-value">6</div><div class="comp-label good">▲ Increasing</div><div class="comp-note">vs Dec 26 (4) · created 6</div></div><div class="comp-card bad"><div class="comp-top"><span class="comp-name">Unmapped</span><span class="dir-pill bad">▼ Decreasing</span></div><div class="comp-value">3</div><div class="comp-label bad">▼ Decreasing</div><div class="comp-note">Unmapped · completed vs created proxy (no prior CSV column)</div></div>
+      </div>
+    </div>
+
+    <!-- VA-7DAYS:START -->
+    <section class="va7" id="va-updates-7days">
+      <h2 class="section">VA daily updates — 7 Days board</h2>
+      <p class="va7-lead">Did each VA write at least one update for a <a href="https://bijougetaways.monday.com/boards/18428351041" target="_blank" rel="noopener">7 Days</a> issue they own each working day? Sat Dec 26 – Fri Jan 1 (PT days). <strong>Counts as updated:</strong> a new update or reply on the 7 Days item <em>or on the issue it links to in its “MDC Link” column</em> (Maintenance, Cleaning, Reservation, Claims …, where the VAs post their daily Who/What/When), an edit of an existing update, or an edit of an update/notes text column. <strong>Does not count:</strong> changing only a date or status (e.g. bumping “Last update”), or an update copied word-for-word from the previous one. Rewritten updates count even when there is little news. <strong style="color:var(--good)">✓ green</strong> = updated (number of own 7 Days issues updated; hover for details) · <strong style="color:#d92d20">red</strong> = missed working day · gray = Off.</p>
+      <table class="va7-table">
+        <thead><tr><th class="va">VA</th><th>Sat Dec 26</th><th>Sun Dec 27</th><th>Mon Dec 28</th><th>Tue Dec 29</th><th>Wed Dec 30</th><th>Thu Dec 31</th><th>Fri Jan 1</th><th class="va">Summary</th></tr></thead>
+        <tbody><tr><td class="va"><strong>Luna</strong><small>USVI · 5 d/wk</small></td><td class="va7-cell missed">✗ Missed<small>no written update on own 7 Days items</small></td><td class="va7-cell off">Off<small>no #va-login-logout login</small></td><td class="va7-cell off">Off<small>no #va-login-logout login</small></td><td class="va7-cell updated" title="Tue Dec 29 10:15 AM PT · update on linked Maintenance Issues item · [P1] USVI — 6 Ring cameras offline: get videos (Angel/Modesto/Troy), no hard reset, contact USVI Ring/security vendor; Tue Dec 29 10:17 AM PT · update on linked Maintenance Issues item · [P1] OPEX budget control proposal: guardrails for P0/P1 + estimates/approval before handyman visits for P2/P3; Tue Dec 29 5:27 PM PT · update on linked Maintenance Issues item · [P1] USVI — 7-day improvement plan + audit to lift reviews (ops issues, guest experience, expectation-setting on listings, team training incl. Maslow)">✓ 3<small>items updated</small></td><td class="va7-cell updated" title="Wed Dec 30 1:57 PM PT · update on linked Maintenance Issues item · [P1] USVI — 6 Ring cameras offline: get videos (Angel/Modesto/Troy), no hard reset, contact USVI Ring/security vendor; Wed Dec 30 5:18 PM PT · update on linked Maintenance Issues item · Generator quote request 3 vendors + tank + electrical setup; Wed Dec 30 5:19 PM PT · update on linked Maintenance Issues item · [P1] OPEX budget control proposal: guardrails for P0/P1 + estimates/approval before handyman visits for P2/P3">✓ 3<small>items updated</small></td><td class="va7-cell missed">✗ Missed<small>date bumped ×3, no written update (2 identical copy-paste)</small></td><td class="va7-cell updated" title="Fri Jan 1 4:36 PM PT · update on linked Maintenance Issues item · [P1] USVI — 7-day improvement plan + audit to lift reviews (ops issues, guest experience, expectation-setting on listings, team training incl. Maslow)">✓ 1<small>item updated</small></td><td class="va"><span class="va7-sum bad">3/5 days</span><small>2 missed · 7 written updates</small></td></tr><tr><td class="va"><strong>Luis</strong><small>Napa + Hawaii · 5 d/wk</small></td><td class="va7-cell updated" title="Sat Dec 26 11:03 PM PT · update on 7 Days item · [P1] Napa AC filter/PM compliance – 8 units by Dec 1">✓ 1<small>item updated</small></td><td class="va7-cell updated" title="Sun Dec 27 4:12 PM PT · update on linked Maintenance Issues item · 3 quotes for hardwood floor for 489/491 (500 sq ft); Sun Dec 27 4:13 PM PT · update on 7 Days item · 3 quotes for hardwood floor for 489/491 (500 sq ft); Sun Dec 27 4:15 PM PT · update on linked Maintenance Issues item · 3 quotes for hardwood floor for 489/491 (500 sq ft)">✓ 1<small>item updated</small></td><td class="va7-cell updated" title="Mon Dec 28 8:26 PM PT · update on linked Maintenance Issues item · 3 quotes for hardwood floor for 489/491 (500 sq ft)">✓ 1<small>item updated</small></td><td class="va7-cell off">Off<small>no #va-login-logout login</small></td><td class="va7-cell off">Off<small>no #va-login-logout login</small></td><td class="va7-cell updated" title="Thu Dec 31 10:58 PM PT · update on linked Maintenance Issues item · 49: table outdoor to replace ASAP; Thu Dec 31 9:19 PM PT · update on linked Maintenance Issues item · 3 quotes for hardwood floor for 489/491 (500 sq ft)">✓ 2<small>items updated</small></td><td class="va7-cell updated" title="Fri Jan 1 7:37 PM PT · update on 7 Days item · [P1] Napa AC filter/PM compliance – 8 units by Dec 1">✓ 1<small>item updated</small></td><td class="va"><span class="va7-sum good">5/5 days</span><small>0 missed · 8 written updates</small></td></tr><tr><td class="va"><strong>Baptiste</strong><small>France + Miami · 7 d/wk</small></td><td class="va7-cell missed">✗ Missed<small>date bumped ×1, no written update (1 identical copy-paste)</small></td><td class="va7-cell missed">✗ Missed<small>date bumped ×1, no written update (1 identical copy-paste)</small></td><td class="va7-cell missed">✗ Missed<small>no written update on own 7 Days items</small></td><td class="va7-cell missed">✗ Missed<small>date bumped ×1, no written update (1 identical copy-paste)</small></td><td class="va7-cell missed">✗ Missed<small>date bumped ×1, no written update (1 identical copy-paste)</small></td><td class="va7-cell missed">✗ Missed<small>no written update on own 7 Days items</small></td><td class="va7-cell updated" title="Fri Jan 1 11:31 AM PT · update on linked Maintenance Issues item · [P2] Install 2 TVs on wall in Miami + provide MDC">✓ 1<small>item updated</small></td><td class="va"><span class="va7-sum bad">1/7 days</span><small>6 missed · 1 written updates</small></td></tr></tbody>
+      </table>
+      <div class="va7-foot">Off days: Luna and Luis from Slack #va-login-logout (no login that day = Off); Baptiste works 7 days/week, so no off days. Luis (Napa + Hawaii) started Tue Nov 10 (provisional 5 d/wk), so earlier days are gray (not applicable), never red. Counting rule fixed 2026-10-17: the first version only read updates posted on the 7 Days item itself, so it missed the updates the VAs post on the linked issue. Computed Fri Jan 1, 2027 8:56 PM PT.</div>
+      <div class="va7-foot"><strong>Owned In-Progress 7 Days issues with no written update in the window (on the 7 Days item or its linked issue):</strong><ul><li><strong>Luis</strong> (1 of 4 In-Progress owned): <a href="https://bijougetaways.monday.com/boards/18428351041/pulses/13434317471" target="_blank" rel="noopener">[P1] Bad review close plan &lt;&lt;10</a></li></ul></div>
+    </section>
+<!-- VA-7DAYS:END -->
+
+    <h2 class="section">Region by region</h2>
+    <div class="regions">
+    <article class="region-card">
+      <header>
+        <div>
+          <div class="region-title-row">
+            <h2>Hawaii</h2>
+            <span class="dir-pill bad">▲ Up</span>
+          </div>
+          <p class="owner">Owner: Luis Francisco Medina · overall worse (Net 7d +3)</p>
+        </div>
+        <div class="region-stats">
+          <div>
+            <span class="label">Active</span>
+            <span class="num good">148</span>
+            <span class="stat-dir good" title="vs Dec 26 (153)">▼ Down</span>
+          </div>
+          <div>
+            <span class="label">Completed 7d</span>
+            <span class="num bad">77</span>
+            <span class="stat-dir bad" title="vs Dec 26 (78)">▼ Down</span>
+          </div>
+          <div>
+            <span class="label">Net 7d</span>
+            <span class="num bad">+3</span>
+            <span class="stat-dir bad">▲ Up</span>
+          </div>
+        </div>
+      </header>
+      <ul class="breakdown"><li><span>Maintenance</span><span class="bd-right" title="net +4 (created 39 − completed 35)"><span class="bd-count">84</span><span class="bd-arrow bad" aria-label="up">▲</span></span></li><li><span>Cleaning</span><span class="bd-right" title="net +7 (created 22 − completed 15)"><span class="bd-count">30</span><span class="bd-arrow bad" aria-label="up">▲</span></span></li><li><span>Bad Reviews</span><span class="bd-right" title="net 0 (created 7 − completed 7)"><span class="bd-count">3</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>Review Removal</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">6</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>Claims</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">20</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>AI / Automation</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">1</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>Listings</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">4</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li></ul>
+    </article>
+    <article class="region-card">
+      <header>
+        <div>
+          <div class="region-title-row">
+            <h2>Napa</h2>
+            <span class="dir-pill bad">▲ Up</span>
+          </div>
+          <p class="owner">Owner: Luis Francisco Medina · overall worse (Net 7d +18)</p>
+        </div>
+        <div class="region-stats">
+          <div>
+            <span class="label">Active</span>
+            <span class="num bad">78</span>
+            <span class="stat-dir bad" title="vs Dec 26 (68)">▲ Up</span>
+          </div>
+          <div>
+            <span class="label">Completed 7d</span>
+            <span class="num good">27</span>
+            <span class="stat-dir good" title="vs Dec 26 (11)">▲ Up</span>
+          </div>
+          <div>
+            <span class="label">Net 7d</span>
+            <span class="num bad">+18</span>
+            <span class="stat-dir bad">▲ Up</span>
+          </div>
+        </div>
+      </header>
+      <ul class="breakdown"><li><span>Maintenance</span><span class="bd-right" title="net +8 (created 21 − completed 13)"><span class="bd-count">32</span><span class="bd-arrow bad" aria-label="up">▲</span></span></li><li><span>Reservations</span><span class="bd-right" title="net +1 (created 6 − completed 5)"><span class="bd-count">1</span><span class="bd-arrow bad" aria-label="up">▲</span></span></li><li><span>Cleaning</span><span class="bd-right" title="net +7 (created 15 − completed 8)"><span class="bd-count">12</span><span class="bd-arrow bad" aria-label="up">▲</span></span></li><li><span>Bad Reviews</span><span class="bd-right" title="net +2 (created 3 − completed 1)"><span class="bd-count">2</span><span class="bd-arrow bad" aria-label="up">▲</span></span></li><li><span>Review Removal</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">4</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>Claims</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">13</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>AI / Automation</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">1</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>Listings</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">13</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li></ul>
+    </article>
+    <article class="region-card">
+      <header>
+        <div>
+          <div class="region-title-row">
+            <h2>USVI</h2>
+            <span class="dir-pill bad">▲ Up</span>
+          </div>
+          <p class="owner">Owner: Luna Proietti · overall worse (Net 7d +2)</p>
+        </div>
+        <div class="region-stats">
+          <div>
+            <span class="label">Active</span>
+            <span class="num bad">73</span>
+            <span class="stat-dir bad" title="vs Dec 26 (70)">▲ Up</span>
+          </div>
+          <div>
+            <span class="label">Completed 7d</span>
+            <span class="num flat">77</span>
+            <span class="stat-dir flat" title="vs Dec 26 (77)">● Flat</span>
+          </div>
+          <div>
+            <span class="label">Net 7d</span>
+            <span class="num bad">+2</span>
+            <span class="stat-dir bad">▲ Up</span>
+          </div>
+        </div>
+      </header>
+      <ul class="breakdown"><li><span>Maintenance</span><span class="bd-right" title="net -7 (created 41 − completed 48)"><span class="bd-count">33</span><span class="bd-arrow good" aria-label="down">▼</span></span></li><li><span>Reservations</span><span class="bd-right" title="net 0 (created 8 − completed 8)"><span class="bd-count">3</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>Cleaning</span><span class="bd-right" title="net 0 (created 12 − completed 12)"><span class="bd-count">1</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>Bad Reviews</span><span class="bd-right" title="net +9 (created 18 − completed 9)"><span class="bd-count">19</span><span class="bd-arrow bad" aria-label="up">▲</span></span></li><li><span>Review Removal</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">1</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>Claims</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">12</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>Listings</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">3</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>Glitch</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">1</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li></ul>
+    </article>
+    <article class="region-card">
+      <header>
+        <div>
+          <div class="region-title-row">
+            <h2>France</h2>
+            <span class="dir-pill flat">● Flat</span>
+          </div>
+          <p class="owner">Owner: Baptiste Sarrat · overall flat (Net 7d 0)</p>
+        </div>
+        <div class="region-stats">
+          <div>
+            <span class="label">Active</span>
+            <span class="num flat">7</span>
+            <span class="stat-dir flat" title="vs Dec 26 (7)">● Flat</span>
+          </div>
+          <div>
+            <span class="label">Completed 7d</span>
+            <span class="num bad">9</span>
+            <span class="stat-dir bad" title="vs Dec 26 (19)">▼ Down</span>
+          </div>
+          <div>
+            <span class="label">Net 7d</span>
+            <span class="num flat">0</span>
+            <span class="stat-dir flat">● Flat</span>
+          </div>
+        </div>
+      </header>
+      <ul class="breakdown"><li><span>Maintenance</span><span class="bd-right" title="net +1 (created 4 − completed 3)"><span class="bd-count">3</span><span class="bd-arrow bad" aria-label="up">▲</span></span></li><li><span>Reservations</span><span class="bd-right" title="net +1 (created 3 − completed 2)"><span class="bd-count">1</span><span class="bd-arrow bad" aria-label="up">▲</span></span></li><li><span>Review Removal</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">2</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>Listings</span><span class="bd-right" title="no 7d flow yet"><span class="bd-count">1</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li></ul>
+    </article>
+    <article class="region-card">
+      <header>
+        <div>
+          <div class="region-title-row">
+            <h2>Miami</h2>
+            <span class="dir-pill flat">● Flat</span>
+          </div>
+          <p class="owner">Owner: Baptiste Sarrat · overall flat (Net 7d 0)</p>
+        </div>
+        <div class="region-stats">
+          <div>
+            <span class="label">Active</span>
+            <span class="num flat">4</span>
+            <span class="stat-dir flat" title="vs Dec 26 (4)">● Flat</span>
+          </div>
+          <div>
+            <span class="label">Completed 7d</span>
+            <span class="num good">6</span>
+            <span class="stat-dir good" title="vs Dec 26 (4)">▲ Up</span>
+          </div>
+          <div>
+            <span class="label">Net 7d</span>
+            <span class="num flat">0</span>
+            <span class="stat-dir flat">● Flat</span>
+          </div>
+        </div>
+      </header>
+      <ul class="breakdown"><li><span>Maintenance</span><span class="bd-right" title="net 0 (created 2 − completed 2)"><span class="bd-count">3</span><span class="bd-arrow flat" aria-label="flat">●</span></span></li><li><span>Reservations</span><span class="bd-right" title="net +1 (created 3 − completed 2)"><span class="bd-count">1</span><span class="bd-arrow bad" aria-label="up">▲</span></span></li></ul>
+    </article>
+    </div>
+
+    <div class="note-box">
+      <strong>Direction source (Jan 2 weekly, snapshot Fri Jan 1 PT):</strong> Compared with the prior recorded row in <code>monday-ops-health.csv</code>, <strong>2026-12-26</strong>. Directions are vs Dec 26 (7 calendar days). No other prior row is assumed or invented.
+      Region trend pills and category arrows use region × board Net Backlog 7d (created − completed). Region Active and Completed 7d use the 12-17 row.
+      <strong>Completions method:</strong> Completed 7d reads the completion-date column for Reservation, Cleaning and Bad Reviews (completion date on or after the 7-day cutoff day). Maintenance has no completion-date column, so it counts Completed/Done items whose last update falls in the 7 days. Same method as the prior Thursday runs, so the 196 → 199 change is like-for-like. The 7-day window runs from the live pull time (cutoff Fri Jan 1 PT). By board vs Dec 26: Bad Reviews 19 (vs 6), Cleaning 39 (vs 21), Maintenance 103 (vs 139), Reservations 38 (vs 30); all follow the completion-date column as entered on the board. Hawaii and Napa owner is Luis Francisco Medina since 2026-11-10; USVI stays Luna Proietti; France and Miami stay Baptiste Sarrat.
+      Private flagged-issue metrics stay off this team view; the VA daily-update table (7 Days board) was added at Erwan’s request on 2026-10-08. Dashboard: <a href="https://bijougetaways.monday.com/dashboards/39665947" target="_blank" rel="noopener">Weekly Team Progress</a>.
+    </div>
+    </div>
+
+    <div id="panel-issues" class="tab-panel" hidden>
+      <h2 class="section">Issue links by region</h2>
+      <p class="issue-intro">Monday pulse links for Stuck/Escalated (Listings + Cristina), Up origins (active Bad Reviews + Cleaning), and Down origins (Maintenance completed ~7d). Cap 25 per category per region.</p>
+      <div class="issue-summary">
+        <div class="pill stuck-pill"><span>Stuck</span><strong>7</strong><span>Listings 7 + Cristina 0</span></div>
+        <div class="pill up-pill"><span>Up origins</span><strong>67</strong><span>Bad Reviews 24 + Cleaning 43</span></div>
+        <div class="pill down-pill"><span>Down origins</span><strong>103</strong><span>Maintenance completed 7d</span></div>
+      </div>
+      <div class="regions">
+
+      <article class="region-card">
+        <header><div><h2>Hawaii</h2><p class="owner">Owner: Luis Francisco Medina</p></div></header>
+        <div class="issue-block stuck"><h3>Stuck / Escalated <span class="count">(1)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Listings Upd</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18410221107/pulses/12459717045" target="_blank" rel="noopener">Listing accuracy: Kamaole sands units shown water bed mattress<span class="open-hint">↗</span></a><span class="prop">Hawaii - 9306, Hawaii - 4112</span></li></ul></div>
+        <div class="issue-block up"><h3>Up origins (Bad Reviews + Cleaning active) <span class="count">(28)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13781896801" target="_blank" rel="noopener">[P3] 🔁 REPEAT Jerame — Amenities: Shower curtain too long, awkward (Hawaii 49)<span class="open-hint">↗</span></a><span class="prop">Hawaii-49</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13890108989" target="_blank" rel="noopener">[P2] Alexis — Maintenance: Shower makes high-pitch noise while on (Hawaii P304)<span class="open-hint">↗</span></a><span class="prop">Hawaii - P304</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/12248702543" target="_blank" rel="noopener">[P3] Pawel reported that the entrance door is dingy.<span class="open-hint">↗</span></a><span class="prop">Hawaii - P109A</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13314143933" target="_blank" rel="noopener">[P3] [RapidEye] Dark scuff/pencil mark on wall right of sliding door<span class="open-hint">↗</span></a><span class="prop">Hawaii - G110</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13510447478" target="_blank" rel="noopener">[P3] [RapidEye] Dark scuff marks on wall above round bedside table - clean/touch up<span class="open-hint">↗</span></a><span class="prop">Hawaii - 3303</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13510455128" target="_blank" rel="noopener">[P3] [RapidEye] Yellow stain &amp; smudges on liner of kitchen coffee-supply pull-out shelf - wipe clean<span class="open-hint">↗</span></a><span class="prop">Hawaii - 3303</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13510447579" target="_blank" rel="noopener">[P2] [RapidEye] Dark circular stains / wear marks on bathtub bottom - deep clean (escalate to refinish if not removable)<span class="open-hint">↗</span></a><span class="prop">Hawaii - 3303</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13510447585" target="_blank" rel="noopener">[P3] [RapidEye] Brown water stains / smudges at bottom of curtain by sliding patio door - wash or spot-clean<span class="open-hint">↗</span></a><span class="prop">Hawaii - 3303</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13521714370" target="_blank" rel="noopener">[P3] [RapidEye] Vertical water streaks and grime on the balcony railing glass panel and lower frame - clean<span class="open-hint">↗</span></a><span class="prop">Hawaii - P109A</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13521722043" target="_blank" rel="noopener">[P3] [RapidEye] Dark mildew spots and grime inside the vertical jamb channel of the sliding patio door - clean<span class="open-hint">↗</span></a><span class="prop">Hawaii - Q401</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13553716825" target="_blank" rel="noopener">[P2] [RapidEye] Dark stains and bleach discoloration on the blue bath mat in front of the bathroom vanity - wash or replace<span class="open-hint">↗</span></a><span class="prop">Hawaii - G110</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13610192905" target="_blank" rel="noopener">[P2] [RapidEye] Beach chairs and beach umbrella missing from the balcony, only one chair left - locate or replace<span class="open-hint">↗</span></a><span class="prop">Hawaii - P109A</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13612103196" target="_blank" rel="noopener">[P2] [RapidEye] Dark grime and mildew on the refrigerator door gasket and handle base - deep clean and sanitize<span class="open-hint">↗</span></a><span class="prop">Hawaii - 4112</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13634723615" target="_blank" rel="noopener">[P3] [GB55] Hawaii G110 — curtain needs replacing (still bad after washing, 11/24)<span class="open-hint">↗</span></a><span class="prop">Hawaii - G110</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13661334400" target="_blank" rel="noopener">[P2] [RapidEye] Cracked short faceted drinking glass on the hall closet shelf - discard and replace the glass<span class="open-hint">↗</span></a><span class="prop">Hawaii - Q401</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13778798551" target="_blank" rel="noopener">[P3] [RapidEye] Multiple dark stains on the gray geometric area rug in front of the living room TV console - spot-clean or shampoo the rug<span class="open-hint">↗</span></a><span class="prop">Hawaii - Q401</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13840697445" target="_blank" rel="noopener">[P2] [RapidEye] Dark grey plush blanket is missing from the bed in Bedroom 1, leaving only white sheets - locate or restock<span class="open-hint">↗</span></a><span class="prop">Hawaii - 9306</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13872131587" target="_blank" rel="noopener">[P2] [RapidEye] Sand accumulated in the corner and along the right wall edge of the mosaic tile shower floor - clean the shower floor<span class="open-hint">↗</span></a><span class="prop">Hawaii - Q401</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13875881514" target="_blank" rel="noopener">[P1] [RapidEye] Brownish stain in the center of the grey blanket on the bed in Bedroom 1 - wash or replace the blanket<span class="open-hint">↗</span></a><span class="prop">Hawaii - P304</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13875881305" target="_blank" rel="noopener">[P1] [RapidEye] Heavy yellow-brown grease and grime buildup covers the mesh vent filter on the underside of the over-the-range microwave above the stove - clean the filter<span class="open-hint">↗</span></a><span class="prop">Hawaii - P304</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13881503235" target="_blank" rel="noopener">[P1] [RapidEye] Large oval stain with a dark spot in the center on the grey blanket near the foot of the bed closest to the balcony - launder or replace<span class="open-hint">↗</span></a><span class="prop">Hawaii - Q401A</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13889821610" target="_blank" rel="noopener">[P2] [RapidEye] Dark brown and black staining on the lanai floor tiles along the right glass railing curb - clean the lanai floor tiles<span class="open-hint">↗</span></a><span class="prop">Hawaii - P109</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13896621566" target="_blank" rel="noopener">[P3] [RapidEye] Verify first: white power adapter and charging cable reported missing - check on site before restocking<span class="open-hint">↗</span></a><span class="prop">Hawaii - 49</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13896622010" target="_blank" rel="noopener">[P2] [RapidEye] Small brown stain near the edge of the grey patterned area rug at the foot of the bed in Bedroom 1 - spot-clean<span class="open-hint">↗</span></a><span class="prop">Hawaii - 49</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13897051262" target="_blank" rel="noopener">[P2] [RapidEye] Brown vertical stains on the beige upholstered side rail of the bed frame near the footboard corner - spot clean<span class="open-hint">↗</span></a><span class="prop">Hawaii - G110A</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13897061613" target="_blank" rel="noopener">[P2] [RapidEye] Dust and small white debris specks on the top surface of the microwave in Bedroom 1 - clean<span class="open-hint">↗</span></a><span class="prop">Hawaii - G110A</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13897350293" target="_blank" rel="noopener">[P3] [RapidEye] Small brown stain with a faint drip mark on the interior back wall of the upper kitchen cabinet, on the middle shelf to the left of the white mugs - clean<span class="open-hint">↗</span></a><span class="prop">Hawaii - 4112</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13897350480" target="_blank" rel="noopener">[P3] [RapidEye] Dried leaves and plant debris on the floor of the lanai storage closet next to the beach chairs - clean<span class="open-hint">↗</span></a><span class="prop">Hawaii - 4112</span></li></ul></div>
+        <div class="issue-block down"><h3>Down origins (Maintenance completed ~7d) <span class="count">(25)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13872020572" target="_blank" rel="noopener">[P2] [RapidEye] Tilted and misaligned bottom kitchen cabinet drawer to the right of the stove - repair and realign<span class="open-hint">↗</span></a><span class="prop">Hawaii - 49</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13871839923" target="_blank" rel="noopener">Lights and unit Q401A not turning off, requiring breaker shutdown<span class="open-hint">↗</span></a><span class="prop">Hawaii - Q401A</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13871881075" target="_blank" rel="noopener">TVs malfunctioning and broken referral link<span class="open-hint">↗</span></a><span class="prop">Hawaii - 3303</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13872242765" target="_blank" rel="noopener">Guest needs door access code urgently.<span class="open-hint">↗</span></a><span class="prop">Hawaii - Q401</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13865126614" target="_blank" rel="noopener">[GB71][HOA] Maui Vista 3303 (Bldg 3) — 2027 AOAO interior pest control Tue 10 AM — next Jan 5, 2027<span class="open-hint">↗</span></a><span class="prop">Hawaii - 3303</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13866090972" target="_blank" rel="noopener">[GB71][HOA] Kalama Terrace P304 — 2027 AOAO pest control (Fri 8 AM) — next Feb 12, 2027<span class="open-hint">↗</span></a><span class="prop">Hawaii - P304</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13863007114" target="_blank" rel="noopener">[GB71][HOA] Maui Vista 3303 — FIRST WARNING: unregistered guest in TownSq (Robert Smith Dec 21–28) — future violations $50 fine<span class="open-hint">↗</span></a><span class="prop">Hawaii - 3303</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13565772725" target="_blank" rel="noopener">[P3] [RapidEye] Blistering and bubbling paint on the bedroom wall near the corner next to the window - inspect for moisture, then patch and repaint<span class="open-hint">↗</span></a><span class="prop">Hawaii - 3303</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13859319097" target="_blank" rel="noopener">[GB63 Refund SLA] Elaine Joanne Arthur — Expedia EXP-2614473938-Y9KDE (Hawaii P109)<span class="open-hint">↗</span></a><span class="prop">Hawaii - P109</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13870997441" target="_blank" rel="noopener">[P0] Hawaii G110A Maui Banyan – lockout recovery + Guesty door code out of sync with Schlage<span class="open-hint">↗</span></a><span class="prop">Hawaii - G110A</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13873716296" target="_blank" rel="noopener">Bedroom sliding door and kitchen pantry door not closing; pillow case needed.<span class="open-hint">↗</span></a><span class="prop">Hawaii - Q401</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13868676986" target="_blank" rel="noopener">Offline: Kasa Q401A – Hawaii Q401A<span class="open-hint">↗</span></a><span class="prop">Hawaii - Q401A</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13881766397" target="_blank" rel="noopener">[P2] [RapidEye] Uneven, mismatched drywall texture from a rough patch on the bedroom wall between the framed artwork and the tripod floor lamp - repair and repaint<span class="open-hint">↗</span></a><span class="prop">Hawaii - 3303</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13834512139" target="_blank" rel="noopener">[P2] [RapidEye] Torn and dented mesh on the lower center section of the front security screen door - repair or replace the screen mesh<span class="open-hint">↗</span></a><span class="prop">Hawaii - 4112</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13902203034" target="_blank" rel="noopener">[P1] [RapidEye] Ceiling fan light in Bedroom 1 repeatedly dims and shuts off intermittently - inspect and repair or replace<span class="open-hint">↗</span></a><span class="prop">Hawaii - 49</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13895062149" target="_blank" rel="noopener">[GB71][HOA] Grand Champions Villas 49/49A (Bldg 5) — 2027 AOAO pest control (Wed) — next Jan 13, 2027<span class="open-hint">↗</span></a><span class="prop">Hawaii - 49 / 49A</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13870735813" target="_blank" rel="noopener">Toilet handle mechanism broken and sink light not working<span class="open-hint">↗</span></a><span class="prop">Hawaii - 49A</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13872020617" target="_blank" rel="noopener">[P1] [RapidEye] Detached wall-mounted white power strip hanging diagonally behind the nightstand between the two beds in Bedroom 1 - reattach or secure the power strip<span class="open-hint">↗</span></a><span class="prop">Hawaii - 49A</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13896637040" target="_blank" rel="noopener">[P2] [RapidEye] Large rectangular patch of mismatched tan paint on the off-white textured partition wall between the toilet and vanity - repaint<span class="open-hint">↗</span></a><span class="prop">Hawaii - 49A</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13896643391" target="_blank" rel="noopener">[P2] [RapidEye] Chipped and scuffed dark wood finish along the upper and lower edges of the left bed&#x27;s right side rail in Bedroom 1 - touch up<span class="open-hint">↗</span></a><span class="prop">Hawaii - 49A</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13902513815" target="_blank" rel="noopener">[P2] [RapidEye] Unresponsive remote control for the portable air conditioner in Bedroom 1, which fails to turn off or adjust the unit and requires manual operation on the control panel<span class="open-hint">↗</span></a><span class="prop">Hawaii - 9306</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13897954795" target="_blank" rel="noopener">Access code not working<span class="open-hint">↗</span></a><span class="prop">Hawaii - G110A</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13898208383" target="_blank" rel="noopener">[P0] G110A adjoining-door lock broken — guest in-house (security)<span class="open-hint">↗</span></a><span class="prop">Hawaii - G110A</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13902379929" target="_blank" rel="noopener">[P0] [RapidEye] Missing lock lever on the black handle of the balcony sliding glass door, leaving only a broken stub and preventing the door from locking - replace the broken lock lever<span class="open-hint">↗</span></a><span class="prop">Hawaii - Q401A</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13902817035" target="_blank" rel="noopener">[GB71][HOA] Maui Banyan G110/G110A (Bldg G, 1st fl) — AOAO 2027 pest control — Wed 1 PM HST Feb 3, May 5, Aug 11, Nov 10<span class="open-hint">↗</span></a><span class="prop">Hawaii - G110</span></li></ul></div>
+      </article>
+
+      <article class="region-card">
+        <header><div><h2>Napa</h2><p class="owner">Owner: Luis Francisco Medina</p></div></header>
+        <div class="issue-block stuck"><h3>Stuck / Escalated <span class="count">(3)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Listings Upd</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18410221107/pulses/11455515358" target="_blank" rel="noopener">Check listing changes for shared units in Napa (648/649)<span class="open-hint">↗</span></a><span class="prop">Napa - 648, Napa - 649</span></li><li class="linked-row"><span class="board-tag">Listings Upd</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18410221107/pulses/11562291407" target="_blank" rel="noopener">Brita cancelled claiming the listing is described as a &quot;Condo&quot; but it is actually a &quot;Hotel Room<span class="open-hint">↗</span></a><span class="prop">Napa - 649</span></li><li class="linked-row"><span class="board-tag">Listings Upd</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18410221107/pulses/12211848223" target="_blank" rel="noopener">Listing Shows access to fitness centre<span class="open-hint">↗</span></a><span class="prop">Napa</span></li></ul></div>
+        <div class="issue-block up"><h3>Up origins (Bad Reviews + Cleaning active) <span class="count">(14)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13875863607" target="_blank" rel="noopener">[P2] Michel Arroyo — Maintenance: Shower could benefit from maintenance (Napa - 663)<span class="open-hint">↗</span></a><span class="prop">Napa - 663</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13875863464" target="_blank" rel="noopener">[P2] Michel Arroyo — Cleaning: Strong odor from the sink; guest kept the drain closed throughout the stay (Napa - 663)<span class="open-hint">↗</span></a><span class="prop">Napa - 663</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13320600313" target="_blank" rel="noopener">[P3] [RapidEye] White paint splatter/residue on wall tiles<span class="open-hint">↗</span></a><span class="prop">Napa - 662</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13377350401" target="_blank" rel="noopener">[P3] [RapidEye] Yellowish-brown stain on vanity cabinet base shelf<span class="open-hint">↗</span></a><span class="prop">Napa - 666</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13669619884" target="_blank" rel="noopener">[P3] [GB55] Napa 669 + 667 — pool fog missing; cleaner used closet spares, restock<span class="open-hint">↗</span></a><span class="prop">Napa 669, Napa 667</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13791569433" target="_blank" rel="noopener">[P3] [RapidEye] Rust and mineral staining with grime around the bathroom sink overflow hole - scrub and descale<span class="open-hint">↗</span></a><span class="prop">Napa - 649</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13875620614" target="_blank" rel="noopener">[P3] [RapidEye] Verify first: cream fuzzy throw blanket and white striped blanket reported missing - check on site before restocking<span class="open-hint">↗</span></a><span class="prop">Napa - 648</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13875559386" target="_blank" rel="noopener">[P3] [RapidEye] Large yellowish-brown stain on the white pillow stored at the back of the living room sectional sofa chaise compartment - clean or replace the pillow<span class="open-hint">↗</span></a><span class="prop">Napa - 648</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13875706023" target="_blank" rel="noopener">[P2] [RapidEye] Brown staining and grime on several lower slats of the white window blinds next to the kitchen sink - clean<span class="open-hint">↗</span></a><span class="prop">Napa - 489</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13902063524" target="_blank" rel="noopener">[P3] [RapidEye] Verify first: white tufted seat cushions on all four dining chairs reported missing - check on site before restocking<span class="open-hint">↗</span></a><span class="prop">Napa - 489</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13902106219" target="_blank" rel="noopener">[P2] [RapidEye] Large dark stain on the living room carpet directly beside the front corner of the sectional sofa chaise - clean the carpet<span class="open-hint">↗</span></a><span class="prop">Napa - 489</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13902115455" target="_blank" rel="noopener">[P2] [RapidEye] Dark brown stain on the living room carpet underneath the glass-top side table - clean the carpet<span class="open-hint">↗</span></a><span class="prop">Napa - 489</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13902129590" target="_blank" rel="noopener">[P2] [RapidEye] White bird droppings and splatters soil the glass top of the outdoor wicker patio table - clean and sanitize<span class="open-hint">↗</span></a><span class="prop">Napa - 491</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13905574682" target="_blank" rel="noopener">[P2] [RapidEye] Large damp-looking discolored stain on the white top bedding at the front-right foot of the bed in Bedroom 1 - launder or replace<span class="open-hint">↗</span></a><span class="prop">Napa - 662</span></li></ul></div>
+        <div class="issue-block down"><h3>Down origins (Maintenance completed ~7d) <span class="count">(13)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13858160005" target="_blank" rel="noopener">[P1] [RapidEye] Rust and peeling paint along the microwave turntable roller track and interior floor - repair or replace microwave<span class="open-hint">↗</span></a><span class="prop">Napa - 663</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13873624068" target="_blank" rel="noopener">[P2] [RapidEye] Rows of crescent-shaped gouges and indentations on the wood-look plank flooring in front of the white closet doors near the tile transition - repair or refinish the floor<span class="open-hint">↗</span></a><span class="prop">Napa - 662</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13873774916" target="_blank" rel="noopener">[GB63 48h Refund SLA] Estuardo Duque — Napa 648 &amp; 649 (Airbnb HMCS5CXQTM)<span class="open-hint">↗</span></a><span class="prop">Napa - 648 &amp; 649</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13875573706" target="_blank" rel="noopener">[P3] [RapidEye] Peeling and bubbling plastic film along the right edge of the microwave control panel in Bedroom 1 - replace the film<span class="open-hint">↗</span></a><span class="prop">Napa - 649</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13875559525" target="_blank" rel="noopener">[P3] [RapidEye] Cracked and chipped flooring plank next to the living room fireplace hearth - repair or refinish the floor<span class="open-hint">↗</span></a><span class="prop">Napa - 648</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13875597641" target="_blank" rel="noopener">[P2] [RapidEye] Broken and detached vinyl straps on the front of the seat of the right white patio chair on the balcony - repair or replace the chair<span class="open-hint">↗</span></a><span class="prop">Napa - 649</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13875573652" target="_blank" rel="noopener">[P2] [RapidEye] Noticeable water damage and discoloration staining on the wood frame above the Bathroom 1 under-sink cabinet opening - inspect and repair<span class="open-hint">↗</span></a><span class="prop">Napa - 649</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13875766644" target="_blank" rel="noopener">[P1] [RapidEye] Cloudy fogging and trapped condensation on the lower-center glass of the sliding patio door, likely failed glass seal - repair or replace<span class="open-hint">↗</span></a><span class="prop">Napa - 667</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13865684223" target="_blank" rel="noopener">[P1] [RapidEye] Loose black rubber glazing seal is pulling out from the bottom-left corner of the sliding glass door frame onto the glass - reseat or replace the seal<span class="open-hint">↗</span></a><span class="prop">Napa - 667</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13883109320" target="_blank" rel="noopener">[P0] Napa - 663 smoke alarm battery dead — guest removed battery<span class="open-hint">↗</span></a><span class="prop">Napa - 663</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13873774850" target="_blank" rel="noopener">[GB63 48h Refund SLA] Carter Papke — Napa 667 (Hotels.com EXP-2629493927-0CEYQ)<span class="open-hint">↗</span></a><span class="prop">Napa - 667</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13904724986" target="_blank" rel="noopener">[P0] Napa 669 — Schlage lock offline, battery 91%: reset + Wi-Fi + confirm logging<span class="open-hint">↗</span></a><span class="prop">Napa - 669</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13882033117" target="_blank" rel="noopener">[GB63 48h Refund SLA] Scheick Touré — Napa 669 Luxe Napa Escape (Airbnb HMHSCNRXZH) — pet fee refund<span class="open-hint">↗</span></a><span class="prop">Napa 669 - Luxe Napa Escape</span></li></ul></div>
+      </article>
+
+      <article class="region-card">
+        <header><div><h2>USVI</h2><p class="owner">Owner: Luna Proietti</p></div></header>
+        <div class="issue-block stuck"><h3>Stuck / Escalated <span class="count">(2)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Listings Upd</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18410221107/pulses/11935566876" target="_blank" rel="noopener">USVI #6 — Listing uses &#x27;apartment&#x27; language but guests describe cheap cabin furnishings; type mismatch. Sonia loop required<span class="open-hint">↗</span></a><span class="prop">USVI - #6</span></li><li class="linked-row"><span class="board-tag">Listings Upd</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18410221107/pulses/11935566877" target="_blank" rel="noopener">⛔ LOCKED — USVI #3: Guests report misrepresented patio and hidden/poor surroundings. Manual review only. Sonia loop required<span class="open-hint">↗</span></a><span class="prop">USVI - #3</span></li></ul></div>
+        <div class="issue-block up"><h3>Up origins (Bad Reviews + Cleaning active) <span class="count">(20)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13906122932" target="_blank" rel="noopener">[P2] 🔁 REPEAT Dev Pokhrel — Listing Accuracy: Advertised washing machine is a shared coin-operated laundrette; guest could not get coins — GB30 (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13906226250" target="_blank" rel="noopener">[P2] Dev Pokhrel — Listing Accuracy: Guest says ocean view is misleading; only a small sliver of ocean visible — GB30 (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13906123030" target="_blank" rel="noopener">[P3] Dev Pokhrel — Listing Accuracy: Marked smaller than expected and didn’t match photos; place feels sterile and run-down — GB30 (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13871784534" target="_blank" rel="noopener">[P2] 🔁 REPEAT Andrew Hammond — Maintenance: Wood walls with visible cracks to the outside, letting in bugs and noise (USVI - #6)<span class="open-hint">↗</span></a><span class="prop">USVI - #6</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13905835513" target="_blank" rel="noopener">[P0] Anne Caruso — Maintenance: Sewage/septic — toilet waste flows in front of Units 4 and 7; holes in piping; feces and toilet paper in the yard; sewage smell on balcony and inside (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13905833491" target="_blank" rel="noopener">[P1] Anne Caruso — Maintenance: Sliding glass doors of second bedroom do not lock; main bedroom has no lock, painters tape used to keep air out (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13905835129" target="_blank" rel="noopener">[P2] Anne Caruso — Maintenance: Holes in the doors let the balcony sewage smell into the condo (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13905821845" target="_blank" rel="noopener">[P0] Anne Caruso — Maintenance: Sewage — toilet waste from seven condos flowing under the balconies; horrific smell (USVI - #7)<span class="open-hint">↗</span></a><span class="prop">USVI - #7</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13905824134" target="_blank" rel="noopener">[P1] Anne Caruso — Maintenance: Plumber fixed the clog during the stay, but guest says another leak appeared (USVI - #7)<span class="open-hint">↗</span></a><span class="prop">USVI - #7</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13906127221" target="_blank" rel="noopener">[P1] 🔁 REPEAT Dev Pokhrel — Maintenance: Main bedroom door did not lock despite opening onto a floor-level balcony (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13906225923" target="_blank" rel="noopener">[P2] Dev Pokhrel — Maintenance: Lots of mosquitoes inside (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13906169787" target="_blank" rel="noopener">[P3] Dev Pokhrel — Maintenance: Uncomfortable bed creaks with every movement (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13905847100" target="_blank" rel="noopener">[P1] Anne Caruso — Cleaning: Dirty underwear left in the shower at arrival (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13906166197" target="_blank" rel="noopener">[P2] Dev Pokhrel — Cleaning: Towels and sheets reek of bleach (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13906145737" target="_blank" rel="noopener">[P2] Dev Pokhrel — Cleaning: Guest tagged the bathroom as dirty (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13905819156" target="_blank" rel="noopener">[P2] Anne Caruso — Communication: Guest says the host was not helpful at all (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13905841266" target="_blank" rel="noopener">[P2] Anne Caruso — Communication: Guest says neighbors told them the host was well aware and did nothing to fix the issue (USVI - #7)<span class="open-hint">↗</span></a><span class="prop">USVI - #7</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13905819431" target="_blank" rel="noopener">[P3] Anne Caruso — Neighborhood: Roosters start around 4am; guest notes this is all over the island (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Bad Review</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18402079325/pulses/13906180105" target="_blank" rel="noopener">[P2] 🔁 REPEAT Dev Pokhrel — Neighborhood: Chicken farm smell and roosters from 3am; junk yards nearby; AI mentioned only one rooster — GB30 (USVI - #4)<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Cleaning</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401058709/pulses/13901091364" target="_blank" rel="noopener">[P3] [RapidEye] Verify first: green flashlight reported missing - check on site before restocking<span class="open-hint">↗</span></a><span class="prop">USVI - #5</span></li></ul></div>
+        <div class="issue-block down"><h3>Down origins (Maintenance completed ~7d) <span class="count">(25)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13491046957" target="_blank" rel="noopener">[RapidEye] Floor lamp swing-arm detached<span class="open-hint">↗</span></a><span class="prop">USVI - #3</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13496395355" target="_blank" rel="noopener">[RapidEye] Sliding screen door frame hardware missing, scratched<span class="open-hint">↗</span></a><span class="prop">USVI - #7</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13469185552" target="_blank" rel="noopener">[RapidEye] Multiple cracked ceramic floor tiles along decorative border near chair legs<span class="open-hint">↗</span></a><span class="prop">USVI - #3</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13791629028" target="_blank" rel="noopener">[P0] [RapidEye] Broken and partially missing wire safety grille on the standing metal pedestal fan beside the TV console (blades likely exposed) - remove from use and replace immediately<span class="open-hint">↗</span></a><span class="prop">USVI - #5</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13780944906" target="_blank" rel="noopener">[P0] Refund 48h — Bernie Helfrich, USVI #7 (Expedia EXP-2609326650-JH9EO) — owner Erwan, VA Luna<span class="open-hint">↗</span></a><span class="prop">USVI</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13528394533" target="_blank" rel="noopener">[P2] [RapidEye] Separated caulk seam + grime in recessed panel molding of door beside doorknob - clean and touch up seam<span class="open-hint">↗</span></a><span class="prop">USVI - #6</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13871943538" target="_blank" rel="noopener">Wi-Fi connectivity not working<span class="open-hint">↗</span></a><span class="prop">USVI - #6</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13873493972" target="_blank" rel="noopener">[P1] [RapidEye] Google account sign-out prompt on the living room TV requires verification before the device can be used - restore TV use<span class="open-hint">↗</span></a><span class="prop">USVI - #1</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13873477234" target="_blank" rel="noopener">[P1] [RapidEye] Small tear and fraying in the mesh of the sliding screen door right below the handle - repair or replace the torn mesh<span class="open-hint">↗</span></a><span class="prop">USVI - #1</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13877329809" target="_blank" rel="noopener">Persistent toilet runoff and severe odor under porch causing unsanitary conditions.<span class="open-hint">↗</span></a><span class="prop">USVI - #7</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13876362903" target="_blank" rel="noopener">[P0] USVI #4 — Septic tank leak/overflow reported by guest Anne (in-house) — same-day septic dispatch<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13820308202" target="_blank" rel="noopener">Offline: PT Devices #6 – USVI Unit 6 cistern (Not Connected to Network, last updated 1 day ago)<span class="open-hint">↗</span></a><span class="prop">USVI - #6</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13865118222" target="_blank" rel="noopener">Offline: Kasa Unit #3 Guest Bedroom – USVI Unit 3<span class="open-hint">↗</span></a><span class="prop">USVI - Unit #3 Guest Bedroom</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13886467770" target="_blank" rel="noopener">[P1] [RapidEye] Missing control handle on the shower valve plate below the showerhead, leaving an exposed center opening - install a replacement handle<span class="open-hint">↗</span></a><span class="prop">USVI - #3</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13875479809" target="_blank" rel="noopener">Low water pressure making rinsing difficult<span class="open-hint">↗</span></a><span class="prop">USVI - #6</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13827496490" target="_blank" rel="noopener">USVI Villa One — internet down (Ring cams offline) — call One Communications<span class="open-hint">↗</span></a><span class="prop">USVI Villa One</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13528426223" target="_blank" rel="noopener">[P1] [RapidEye] Cracked four-gang light switch cover plate near glass door - replace plate<span class="open-hint">↗</span></a><span class="prop">USVI - #6</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13371756119" target="_blank" rel="noopener">[P2] [RapidEye] USVI #6 hardwood floor scuffs/scratches by doorway<span class="open-hint">↗</span></a><span class="prop">USVI - #6</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13885842368" target="_blank" rel="noopener">Offline: Ring Under unit 4 – Villa Island Paradise<span class="open-hint">↗</span></a><span class="prop">USVI - Under unit 4</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13894224343" target="_blank" rel="noopener">[P1] [RapidEye] Cracked and missing grout along the vertical inside corner seam of the tiled shower wall, leaving an open gap where water can penetrate - regrout<span class="open-hint">↗</span></a><span class="prop">USVI - #7</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13895143038" target="_blank" rel="noopener">[P1] [RapidEye] Cracked and heavily corroded metal drain nut under the left kitchen sink strainer, with rust staining on the plastic slip-joint nut below<span class="open-hint">↗</span></a><span class="prop">USVI - #4</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13880269701" target="_blank" rel="noopener">[GB63 48h Refund SLA] Anne Caruso — USVI #4 + #7 (Airbnb HMEMJ5PH9N / HMBBPMZMJJ)<span class="open-hint">↗</span></a><span class="prop">USVI - #4 + USVI - #7</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13900103722" target="_blank" rel="noopener">[P1] [GB63 48h Refund SLA] Panos Demeter — USVI #3 (Expedia EXP-2541519607-4Q333) — $175 mid-stay cleaning refund ask<span class="open-hint">↗</span></a><span class="prop">USVI #3</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13900774444" target="_blank" rel="noopener">Recurring water and electricity outages causing loss of water supply.<span class="open-hint">↗</span></a><span class="prop">USVI - #3</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13882951076" target="_blank" rel="noopener">[GB63 48h Refund SLA] Sara Caruso — USVI #6 (Airbnb HMNCPKE48S) — water-pressure outage credit<span class="open-hint">↗</span></a><span class="prop">USVI - #6</span></li></ul></div>
+      </article>
+
+      <article class="region-card">
+        <header><div><h2>France</h2><p class="owner">Owner: Baptiste Sarrat</p></div></header>
+        <div class="issue-block stuck"><h3>Stuck / Escalated <span class="count">(1)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Listings Upd</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18410221107/pulses/12668132502" target="_blank" rel="noopener">Listing Taxes: city tax has to be paid on-site<span class="open-hint">↗</span></a><span class="prop">France - VF</span></li></ul></div>
+        <div class="issue-block up"><h3>Up origins (Bad Reviews + Cleaning active) <span class="count">(0)</span></h3><ul class="issue-links"><li class="empty">None in this snapshot</li></ul></div>
+        <div class="issue-block down"><h3>Down origins (Maintenance completed ~7d) <span class="count">(3)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13868248543" target="_blank" rel="noopener">[P3] [Compliance] France — 2 validated backup cleaners<span class="open-hint">↗</span></a><span class="prop">France</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13892397007" target="_blank" rel="noopener">[P0] [RapidEye] Standing water pooled across multiple white floor tiles in front of the toilet in Bathroom 2 - slip hazard, dry floor and find source<span class="open-hint">↗</span></a><span class="prop">France - Rosiers</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13785652854" target="_blank" rel="noopener">Offline: Blink VDT – France - VDT (doorbell)<span class="open-hint">↗</span></a><span class="prop">France - VDT</span></li></ul></div>
+      </article>
+
+      <article class="region-card">
+        <header><div><h2>Miami</h2><p class="owner">Owner: Baptiste Sarrat</p></div></header>
+        <div class="issue-block stuck"><h3>Stuck / Escalated <span class="count">(0)</span></h3><ul class="issue-links"><li class="empty">None in this snapshot</li></ul></div>
+        <div class="issue-block up"><h3>Up origins (Bad Reviews + Cleaning active) <span class="count">(0)</span></h3><ul class="issue-links"><li class="empty">None in this snapshot</li></ul></div>
+        <div class="issue-block down"><h3>Down origins (Maintenance completed ~7d) <span class="count">(2)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13882398201" target="_blank" rel="noopener">Maintenance and cleaning issues including faulty toilet flush, missing coffee pods, and poor cleanliness and condition of apartment.<span class="open-hint">↗</span></a><span class="prop">Miami</span></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13885220389" target="_blank" rel="noopener">[P1] [GB63 48h Refund SLA] Babak Khademi — Miami FS 3009 (Expedia EXP-2594352193-BGSBM) — compensation demand<span class="open-hint">↗</span></a><span class="prop">Miami FS 3009</span></li></ul></div>
+      </article>
+
+      <article class="region-card account-block">
+        <header><div><h2>Unmapped</h2><p class="owner">Account-level / unmapped</p></div></header>
+        <div class="issue-block stuck"><h3>Stuck / Escalated <span class="count">(0)</span></h3><ul class="issue-links"><li class="empty">None in this snapshot</li></ul></div>
+        <div class="issue-block up"><h3>Up origins (Bad Reviews + Cleaning active) <span class="count">(0)</span></h3><ul class="issue-links"><li class="empty">None in this snapshot</li></ul></div>
+        <div class="issue-block down"><h3>Down origins (Maintenance completed ~7d) <span class="count">(2)</span></h3><ul class="issue-links"><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13837195072" target="_blank" rel="noopener">[P0] Refund 48h — Jill B, Vrbo cancellation request (HA-uH0ubQs)<span class="open-hint">↗</span></a></li><li class="linked-row"><span class="board-tag">Maintenance</span><a class="item-link" href="https://bijougetaways.monday.com/boards/18401061908/pulses/13875881821" target="_blank" rel="noopener">Agregar issue<span class="open-hint">↗</span></a></li></ul></div>
+      </article>
+      </div>
+      <div class="issue-footer">
+        <div>Pulse URL pattern: <code>https://bijougetaways.monday.com/boards/{boardId}/pulses/{itemId}</code></div>
+        <div>Refreshed Fri Jan 01, 2027 08:54 PM PT · private flagged-issue metrics not included</div>
+      </div>
+    </div>
+
+    <footer>
+      <div>Team dashboard (one link): <a href="https://bijougetaways.monday.com/dashboards/39665947" target="_blank" rel="noopener">https://bijougetaways.monday.com/dashboards/39665947</a></div>
+      <div>Supporting board: Ops Health — Weekly · 18432600601 · owners Hawaii=Luis Francisco Medina · Napa=Luis Francisco Medina · USVI=Luna Proietti · France/Miami=Baptiste Sarrat</div>
+      <div>Weekly run (Sat Jan 2 CET; snapshot Fri Jan 1 PT) · snapshot Fri Jan 01, 2027 08:54 PM PT</div>
+    </footer>
+  </div>
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tab-btn');
+  var panels = {
+    overview: document.getElementById('panel-overview'),
+    issues: document.getElementById('panel-issues')
+  };
+  function activate(name){
+    tabs.forEach(function(btn){
+      var on = btn.getAttribute('data-tab') === name;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(panels).forEach(function(k){
+      if (!panels[k]) return;
+      if (k === name) panels[k].removeAttribute('hidden');
+      else panels[k].setAttribute('hidden', '');
+    });
+    try { history.replaceState(null, '', '#' + name); } catch(e) {}
+  }
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){ activate(btn.getAttribute('data-tab')); });
+  });
+  var hash = (location.hash || '').replace(/^#/, '');
+  if (hash === 'issues' || hash === 'issue-links') activate('issues');
+  else activate('overview');
+})();
+</script>
+</body>
+</html>
